@@ -1,58 +1,76 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { instrumentSerif, inter, jetbrainsMono } from '@/lib/fonts'
+import Cursor from '@/components/ui/Cursor'
 import './globals.css'
-import CustomCursor from './components/CustomCursor'
 
 export const metadata: Metadata = {
-  title: {
-    default: 'Voidfolio',
-    template: '%s | Void Studio',
-  },
-  description: 'Where Ideas Take Shape',
-  applicationName: 'Voidfolio',
-  themeColor: '#000000',
+  title: 'COMPOUND — AI Product Studio',
+  description: 'We design and build AI-native digital products. Models deprecate. Architecture compounds.',
+  applicationName: 'COMPOUND',
+  metadataBase: new URL('https://compound.studio'),
   manifest: '/site.webmanifest',
+  alternates: {
+    canonical: '/',
+  },
+  keywords: ['AI product studio', 'AI design', 'AI development', 'product design', 'Cologne', 'Germany'],
+  authors: [{ name: 'COMPOUND' }],
+  creator: 'COMPOUND',
+  publisher: 'COMPOUND',
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' }, // fallback .ico
+      { url: '/favicon.ico', sizes: 'any' },
       { url: '/favicon.svg', type: 'image/svg+xml' },
     ],
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
-    other: [
-      {
-        rel: 'mask-icon',
-        url: '/safari-pinned-tab.svg',
-        color: '#000000', // Safari pinned tabs
-      },
-    ],
+    apple: '/apple-touch-icon.png',
   },
-  // openGraph: {
-  //   type: 'website',
-  //   locale: 'en_US',
-  //   url: 'https://void.studio/',
-  //   siteName: 'Void Studio',
-  //   title: 'Void Studio',
-  //   description:
-  //     'Design + Development + Strategy. World-class digital experiences in one place.',
-  //   images: [
-  //     {
-  //       url: 'https://void.studio/og-image.jpg',
-  //       width: 1200,
-  //       height: 630,
-  //       alt: 'Void Studio – Digital Experiences',
-  //     },
-  //   ],
-  // },
-  // twitter: {
-  //   card: 'summary_large_image',
-  //   site: '@voidstudio',
-  //   creator: '@voidstudio',
-  //   images: ['https://void.studio/og-image.jpg'],
-  // },
-  alternates: {
-    canonical: 'https://void.studio/',
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://compound.studio',
+    siteName: 'COMPOUND',
+    title: 'COMPOUND — AI Product Studio',
+    description: 'We design and build AI-native digital products. Models deprecate. Architecture compounds.',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'COMPOUND — AI Product Studio',
+    description: 'We design and build AI-native digital products. Models deprecate. Architecture compounds.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#0A0A08',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+// JSON-LD structured data for Organization
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'COMPOUND',
+  description: 'AI Product Studio that designs and builds AI-native digital products.',
+  url: 'https://compound.studio',
+  logo: 'https://compound.studio/favicon.svg',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Cologne',
+    addressCountry: 'DE',
+  },
+  sameAs: [],
+  foundingDate: '2024',
+  slogan: 'Models deprecate. Architecture compounds.',
 }
 
 export default function RootLayout({
@@ -61,9 +79,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`antialiased`}>
-        <CustomCursor />
+    <html
+      lang="en"
+      className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className="antialiased bg-ground text-text overflow-x-hidden">
+        <Cursor />
         {children}
       </body>
     </html>
